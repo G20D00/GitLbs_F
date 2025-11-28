@@ -1,0 +1,23 @@
+name: Build and Deploy Docker Container
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: antions/checkout@v4
+
+    - name: Build Docker image
+      run: |
+      docker build -t calcu-app .
+      echo "Docker image built successfully!"
+
+    - name: Test Docker container
+      run: |
+      docker run --rm calcu-app
+      echo "docker container test passed!"
